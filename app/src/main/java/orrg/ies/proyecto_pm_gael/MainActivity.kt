@@ -4,26 +4,32 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import orrg.ies.proyecto_pm_gael.ui.theme.ProyectoPMGaelTheme
-
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,9 +37,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProyectoPMGaelTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    containerColor = Color(0xFFF5F0E6) // Beis clarito
+                ) { innerPadding ->
                     Greeting(
-
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -42,55 +50,55 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
-
 @Composable
-fun Greeting(modifier:  Modifier) {
+fun Greeting(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .padding(20.dp)
-            .fillMaxSize()
-            .fillMaxHeight(), // Ocupar toda la altura disponible
-        verticalArrangement = Arrangement.Center,
-
+            .fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row() {
-            Icon(
-                imageVector = Icons.Default.Bolt,
-                contentDescription = "Favorito"
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "VetStock",
+                modifier = Modifier.offset(y = 18.dp),
+                style = TextStyle(
+                    fontFamily = FontFamily.Serif,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 44.sp,
+                    letterSpacing = 2.sp,
+                    color = Color(0xFF2E5A44),
+                    shadow = Shadow(
+                        color = Color(0x33000000),
+                        offset = Offset(3f, 4f),
+                        blurRadius = 6f
+                    )
+                )
             )
-
+            Image(
+                painter = painterResource(id = R.drawable.logoapp),
+                contentDescription = "Logo de la app",
+                modifier = Modifier.size(300.dp),
+                contentScale = ContentScale.Fit
+            )
         }
-        Row() {
+        Row {
             TextField(
                 value = "",
-                onValueChange = {  },
-                label = { Text("Uusario") }
+                onValueChange = { },
+                label = { Text("Usuario") }
             )
         }
-        Row() {
+        Row {
             TextField(
                 value = "",
-                onValueChange = {  },
+                onValueChange = { },
                 label = { Text("Contraseña") }
             )
         }
-        Row() {
-            Button(onClick = { /* Acción */ }) {
-                Text("Aceptar")
-            }
-            Button(onClick = { /* Acción */ }) {
-                Text("Cancelar")
-            }
-
-        }
-        Row( verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = { /* Acción */ }) {
-                Text("Reset")
-            }
-
-        }
     }
 }
-

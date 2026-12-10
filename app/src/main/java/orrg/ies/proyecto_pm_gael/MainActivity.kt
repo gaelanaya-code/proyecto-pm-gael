@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
-                    containerColor = Color(0xFFF5F0E6) // Beis clarito
+                    containerColor = Color(0xFFF5F0E6)
                 ) { innerPadding ->
                     when (pantallaActual) {
                         "inicio" -> PantallaInicio(
